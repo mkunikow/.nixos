@@ -1,10 +1,10 @@
 {
   description = "NixOS Configuration";
-  
+
   nixConfig = {
    extra-substituters = [ "https://noctalia.cachix.org" ];
    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-  };   
+  };
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -15,25 +15,47 @@
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-    
+
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
+  outputs = { self, nixpkgs, ... }@inputs:
+  let
+    variables = import ./hosts/Nexus/variables.nix;
+  in {
     nixosConfigurations = {
+
+
+      Nexus = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {
+          inherit inputs;
+          username = variables.username;
+          userDescription = variables.userDescription;
+        };
+        modules = [ ./hosts/Nexus/default.nix ];
+      };
 
       Cyron = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
+        specialArgs = {
+          inherit inputs;
+          username = variables.username;
+          userDescription = variables.userDescription;
+        };
         modules = [ ./hosts/Cyron/default.nix ];
       };
 
       VM = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
+        specialArgs = {
+          inherit inputs;
+          username = variables.username;
+          userDescription = variables.userDescription;
+        };
         modules = [ ./hosts/VM/default.nix ];
       };
 

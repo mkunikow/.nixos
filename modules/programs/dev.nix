@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, username, ... }: {
   # Dynamic Binary Execution
   programs.nix-ld = {
     enable = true;
@@ -16,7 +16,7 @@
   ];
 
   # Merge serial & debug-probe groups into your existing user definition
-  users.users.hakanalp.extraGroups = [ "dialout" "plugdev" ];
+  users.users.${username}.extraGroups = [ "dialout" "plugdev" ];
 
   environment.systemPackages = with pkgs; [
     # --- GENERAL ---

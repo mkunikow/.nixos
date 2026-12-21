@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }: {
+{ config, lib, pkgs, username, ... }: {
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";
@@ -9,7 +9,7 @@
     configs = {
       home = {
         SUBVOLUME = "/home";
-        ALLOW_USERS = [ "hakanalp" ];
+        ALLOW_USERS = [ username ];
         TIMELINE_CREATE = true;
         TIMELINE_CLEANUP = true;
         TIMELINE_LIMIT_HOURLY = "6";

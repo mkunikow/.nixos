@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }: {
+{ config, pkgs, lib, username, ... }: {
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -46,7 +46,7 @@
 
   security.pam.loginLimits = [
     {
-      domain = "hakanalp";
+      domain = username;
       type = "hard";
       item = "nofile";
       value = "524288";

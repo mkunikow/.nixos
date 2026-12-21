@@ -1,7 +1,7 @@
-{ config, lib, pkgs, ... }: {
-  users.users.hakanalp = {
+{ config, lib, pkgs, username, userDescription, ... }: {
+  users.users.${username} = {
     isNormalUser = true;
-    description = "Hakan Alparslan";
+    description = userDescription;
     initialPassword = "1234";
     extraGroups = [
       "wheel"

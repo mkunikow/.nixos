@@ -1,4 +1,4 @@
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, inputs, username, ... }:
 {
   # Flake Inputs
   imports = [
@@ -18,7 +18,7 @@
   # --- Noctalia Greeter ---
   services.displayManager.noctalia-greeter = {
     enable = true;
-    passwordless-sync-users = [ "hakanalp" ];
+    passwordless-sync-users = [ username ];
   };
 
   # --- Umbriel Window Manager ---

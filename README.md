@@ -171,7 +171,7 @@ Open `flake.nix` and add your `NewHost` to the `nixosConfigurations` block:
 ```nix
 NewHost = nixpkgs.lib.nixosSystem {
   system = "x86_64-linux"; 
-  specialArgs = { inherit inputs; };
+  specialArgs = { inherit inputs; username = variables.username; };
   modules = [ ./hosts/NewHost/default.nix ];
 };
 
@@ -245,8 +245,8 @@ sudo nixos-install --flake .#NewHost --no-root-passwd
 Copy the local repository directly into your new persistent home directory so it survives the reboot:
 
 ```bash
-sudo cp -r .nixos /mnt/home/hakanalp/
-sudo chown -R 1000:1000 /mnt/home/hakanalp/.nixos
+sudo cp -r .nixos /mnt/home/<username>/
+sudo chown -R 1000:1000 /mnt/home/<username>/.nixos
 
 ```
 
