@@ -4,7 +4,7 @@
   userDescription = "Michal Kunikowski";
 
   disks = {
-    system = "/dev/disk/by-id/virto-1";
-    home = "/dev/disk/by-id/virto-2";
+    system = "/dev/disk/by-id/virtio-1";
+    home = "/dev/disk/by-id/virtio-2";
   };
 }
