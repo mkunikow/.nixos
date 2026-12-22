@@ -109,10 +109,6 @@ in {
                       mountOptions = [ "compress=zstd" "noatime"];
                     };
 
-                    "/julia" = {
-                      mountpoint = "/home/${username}/.julia";
-                      mountOptions = [ "compress=zstd" "noatime"];
-                    };
                     "/zed" = {
                       mountpoint = "/home/${username}/.local/share/zed";
                       mountOptions = [ "compress=zstd" "noatime"];

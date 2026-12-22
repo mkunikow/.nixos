@@ -24,5 +24,5 @@ in {
     };
   };
 
-  system.stateVersion = "27.05";
+  system.stateVersion = "26.11";
 }
