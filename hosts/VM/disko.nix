@@ -86,7 +86,7 @@ in {
                   subvolumes = {
                     "/@home" = {
                       mountpoint = "/home";
-                      mountOptions = [ "noatime""compress=zstd"];
+                      mountOptions = [ "noatime" "compress=zstd"];
                     };
 
                     "/home-snapshots" = {
@@ -127,6 +127,7 @@ in {
         };
       };
     };
+  };
 
   systemd.tmpfiles.rules = [
     "d /home/.snapshots 0750 root users - -"
@@ -138,6 +139,5 @@ in {
     "d /home/${username}/.local/share/Steam 0700 ${username} users - -"
     "d /home/${username}/.local/share/containers 0700 ${username} users - -"
     "d /home/${username}/.local/share/zed 0700 ${username} users - -"
-    "d /home/${username}/.julia 0700 ${username} users - -"
   ];
 }
