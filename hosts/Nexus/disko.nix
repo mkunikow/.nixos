@@ -37,10 +37,24 @@ in {
                   extraArgs = [ "-f" ];
 
                   subvolumes = {
-                    "/@root" = {untpoint = "/"; ountOptions = ["noatime" "compress=zstd"];};
-                    "/@nix" = {mountpoint = "/nix"; mountOptions = ["noatime""compress=zstd"];};
-                    "/@log" = { mountpoint = "/var/log"; mountOptions = ["noatime""compress=zstd" ];};
-                    "/@snapshots" = { mountpoint = "/.snapshots"; mountOptions = ["noatime" "compress=zstd"];
+                    "/@root" = {
+                      mountpoint = "/";
+                      mountOptions = [ "noatime" "compress=zstd" ];
+                    };
+
+                    "/@nix" = {
+                      mountpoint = "/nix";
+                      mountOptions = [ "noatime" "compress=zstd" ];
+                    };
+
+                    "/@log" = {
+                      mountpoint = "/var/log";
+                      mountOptions = [ "noatime" "compress=zstd" ];
+                    };
+
+                    "/@snapshots" = {
+                      mountpoint = "/.snapshots";
+                      mountOptions = [ "noatime" "compress=zstd" ];
                     };
                   };
                 };
@@ -70,14 +84,45 @@ in {
                   extraArgs = [ "-f" ];
 
                   subvolumes = {
-                    "/@home" = { mountpoint = "/home"; mountOptions = [ "noatime""compress=zstd"];};
-                    "/home-snapshots" = { mountpoint = "/home/.snapshots"; mountOptions = [ "compress=zstd" "noatime"]; };
-                    "/cache" = { mountpoint = "/home/${username}/.cache"; mountOptions = [ "compress=zstd" "noatime"]; };
-                    "/steam" = { mountpoint = "/home/${username}/.local/share/Steam"; mountOptions = [ "compress=zstd" "noatime"]; };
-                    "/containers" = { mountpoint = "/home/${username}/.local/share/containers"; mountOptions = [ "compress=zstd" "noatime"]; };
-                    "/julia" = { mountpoint = "/home/${username}/.julia"; mountOptions = [ "compress=zstd" "noatime"]; };
-                    "/zed" = { mountpoint = "/home/${username}/.local/share/zed"; mountOptions = [ "compress=zstd" "noatime"]; };
-                    "/mozilla" = { mountpoint = "/home/${username}/.config/mozilla"; mountOptions = [ "compress=zstd" "noatime"]; };
+                    "/@home" = {
+                      mountpoint = "/home";
+                      mountOptions = [ "noatime""compress=zstd"];
+                    };
+
+                    "/home-snapshots" = {
+                      mountpoint = "/home/.snapshots";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+
+                    "/cache" = {
+                      mountpoint = "/home/${username}/.cache";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+
+                    "/steam" = {
+                      mountpoint = "/home/${username}/.local/share/Steam";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+
+                    "/containers" = {
+                      mountpoint = "/home/${username}/.local/share/containers";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+
+                    "/julia" = {
+                      mountpoint = "/home/${username}/.julia";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+                    "/zed" = {
+                      mountpoint = "/home/${username}/.local/share/zed";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+
+                    "/mozilla" = {
+                      mountpoint = "/home/${username}/.config/mozilla";
+                      mountOptions = [ "compress=zstd" "noatime"];
+                    };
+
                   };
                 };
               };
